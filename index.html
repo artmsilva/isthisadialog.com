@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Is This A Dialog? — UX & A11y Memes</title>
+    <meta
+      name="description"
+      content="A tiny meme site explaining tooltip vs popover vs dialog using accessible Web Components. No build step. No libs."
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@components/": "./src/components/",
+          "@styles/": "./src/styles/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <meme-site></meme-site>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
