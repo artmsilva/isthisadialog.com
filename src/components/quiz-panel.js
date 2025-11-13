@@ -34,7 +34,9 @@ export class QuizPanel extends HTMLElement {
 
   btn(key, text) {
     return `<button type="button" class="btn" data-key="${key}" style="text-align:left;white-space:normal;padding:1rem">
-      <div style="font-weight:700;margin-bottom:0.5rem">${key[0].toUpperCase() + key.slice(1)}</div>
+      <div style="font-weight:700;margin-bottom:0.5rem">${
+        key[0].toUpperCase() + key.slice(1)
+      }</div>
       <div class="muted" style="font-size:.85rem">${text}</div>
     </button>`;
   }

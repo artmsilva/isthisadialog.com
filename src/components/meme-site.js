@@ -23,7 +23,7 @@ export class MemeSite extends HTMLElement {
             "Popover",
             "📌",
             "Lightweight overlay for filters, menus, or quick actions. Interactive but not modal—page stays accessible.",
-            "<code>role=\"dialog\"</code> • Light focus handling • ESC closes",
+            '<code>role="dialog"</code> • Light focus handling • ESC closes',
             "purple"
           )}
           ${this.card(
@@ -43,7 +43,7 @@ export class MemeSite extends HTMLElement {
           <dialog-demo class="panel"></dialog-demo>
         </section>
 
-        <quiz-panel class="panel callout"></quiz-panel>
+        
 
         <section class="container" style="padding:2rem 0 1rem">
           <p class="muted" style="font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
@@ -67,12 +67,12 @@ export class MemeSite extends HTMLElement {
 
   card(title, icon, body, foot, theme) {
     const themeVars = {
-      sky: { color: 'var(--sky)', bg: 'rgba(91, 183, 243, 0.1)' },
-      purple: { color: 'var(--purple-light)', bg: 'rgba(184, 158, 255, 0.1)' },
-      rose: { color: 'var(--rose-light)', bg: 'rgba(255, 107, 157, 0.1)' }
+      sky: { color: "var(--sky)", bg: "rgba(91, 183, 243, 0.1)" },
+      purple: { color: "var(--purple-light)", bg: "rgba(184, 158, 255, 0.1)" },
+      rose: { color: "var(--rose-light)", bg: "rgba(255, 107, 157, 0.1)" },
     };
     const { color, bg } = themeVars[theme] || themeVars.sky;
-    
+
     return `
       <article class="panel" style="display:flex;flex-direction:column;gap:0.75rem">
         <h2 style="display:flex;align-items:center;gap:0.75rem;font-size:1.3rem;font-weight:800;margin:0">
