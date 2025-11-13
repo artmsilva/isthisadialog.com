@@ -6,38 +6,38 @@ export class MemeSite extends HTMLElement {
     this.innerHTML = `
       <div class="container">
         <header class="hero">
-          <span class="badge"><span aria-hidden="true" style="display:inline-block;width:.5rem;height:.5rem;border-radius:999px;background:var(--accent)"></span> UX / A11y Drama Dept.</span>
-          <h1 class="title">Popover vs Tooltip vs Dialog</h1>
-          <p>Educational chaos. No build step. No frameworks. Just vibes and ARIA.</p>
+          <span class="badge"><span aria-hidden="true" style="display:inline-block;width:0.6rem;height:0.6rem;border-radius:999px;background:var(--accent);animation: pulse 2s ease-in-out infinite"></span> Pattern Laboratory</span>
+          <h1 class="title">Is This A Dialog?</h1>
+          <p>Master the three pillars of accessible UI patterns. Learn when to use tooltips, popovers, and dialogs—and when NOT to.</p>
         </header>
 
-        <section class="grid grid-3" aria-label="Quick definitions">
+        <section class="grid grid-3" aria-label="Pattern definitions">
           ${this.card(
             "Tooltip",
-            "?",
-            "Tiny, polite. Shows on <code>hover / focus</code>. Explains, doesn't negotiate.",
-            "A11y: Usually <code>aria-describedby</code>. No focus trap. ESC does nothing.",
+            "💬",
+            "Non-intrusive helper text that appears on hover or focus. Shows context without demanding attention.",
+            "<code>aria-describedby</code> • No focus trap • ESC does nothing",
             "sky"
           )}
           ${this.card(
             "Popover",
-            "☰",
-            "Medium chaos. Shows on click. Can contain buttons, toggles, feelings.",
-            "A11y: Often a small <code>dialog</code> or <code>menu</code>. Should trap focus while open.",
+            "📌",
+            "Lightweight overlay for filters, menus, or quick actions. Interactive but not modal—page stays accessible.",
+            "<code>role=\"dialog\"</code> • Light focus handling • ESC closes",
             "purple"
           )}
           ${this.card(
             "Dialog",
             "⚠️",
-            'Big & loud. Blocks the page. Asks "Are you REALLY sure?" at least once.',
-            'A11y: Real <code>&lt;dialog aria-modal="true" /&gt;</code>. Focus trap. ESC closes. Please.',
+            "Full-screen blocking modal. For critical decisions, forms, or confirmations that demand the user's complete focus.",
+            "<code>&lt;dialog&gt;</code> • Focus trap • ESC closes • Backdrop blur",
             "rose"
           )}
         </section>
 
         <site-controls></site-controls>
 
-        <section class="grid grid-3" style="margin:1rem 0 1.5rem">
+        <section class="grid grid-3" style="margin:2rem 0">
           <tooltip-demo class="panel"></tooltip-demo>
           <popover-demo class="panel"></popover-demo>
           <dialog-demo class="panel"></dialog-demo>
@@ -45,33 +45,42 @@ export class MemeSite extends HTMLElement {
 
         <quiz-panel class="panel callout"></quiz-panel>
 
-        <section class="container" style="padding:1.25rem 0 .5rem">
-          <p class="muted" style="font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
-            <span>Remember: name the behavior first, not the pixels. "We need a confirmation dialog" ≠ "big centered card".</span>
-            <span><code>#TeamTooltip</code> | <code>#PopoverEnjoyer</code> | <code>#DialogDefender</code></span>
+        <section class="container" style="padding:2rem 0 1rem">
+          <p class="muted" style="font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+            <span><strong>Core Principle:</strong> Name the interaction first, then choose the component. "Delete account" = dialog. "Filter options" = popover. "Keyboard shortcut" = tooltip.</span>
           </p>
         </section>
 
-        <footer class="muted" style="text-align:center;font-size:.75rem;border-top:1px solid var(--border);padding-top:.75rem;margin-top:1rem">Built for the designers who said "it's just a small change" and the devs who knew that was a lie.</footer>
+        <footer style="text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1.5rem;margin-top:2rem">
+          <p>Built with vanilla Web Components • Zero dependencies • Fully accessible • <a href="https://github.com/artmsilva/isthisadialog.com" style="color:var(--sky-light);transition:var(--transition)" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">View on GitHub</a></p>
+        </footer>
       </div>
+
+      <style>
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+      </style>
     `;
   }
 
   card(title, icon, body, foot, theme) {
-    const badgeColor =
-      theme === "sky"
-        ? "var(--sky)"
-        : theme === "purple"
-        ? "var(--purple)"
-        : "var(--rose)";
+    const themeVars = {
+      sky: { color: 'var(--sky)', bg: 'rgba(91, 183, 243, 0.1)' },
+      purple: { color: 'var(--purple-light)', bg: 'rgba(184, 158, 255, 0.1)' },
+      rose: { color: 'var(--rose-light)', bg: 'rgba(255, 107, 157, 0.1)' }
+    };
+    const { color, bg } = themeVars[theme] || themeVars.sky;
+    
     return `
-      <article class="panel" style="display:flex;flex-direction:column;gap:.5rem">
-        <h2 style="display:flex;align-items:center;gap:.5rem;font-size:1.05rem;font-weight:700">
-          <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:999px;background:color-mix(in oklab, ${badgeColor}, transparent 80%)">${icon}</span>
+      <article class="panel" style="display:flex;flex-direction:column;gap:0.75rem">
+        <h2 style="display:flex;align-items:center;gap:0.75rem;font-size:1.3rem;font-weight:800;margin:0">
+          <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:${bg};color:${color};font-size:1.1rem">${icon}</span>
           ${title}
         </h2>
-        <p>${body}</p>
-        <p class="muted" style="font-size:.8rem">${foot}</p>
+        <p style="margin:0;line-height:1.6">${body}</p>
+        <p class="muted" style="font-size:.85rem;margin:0">${foot}</p>
       </article>
     `;
   }

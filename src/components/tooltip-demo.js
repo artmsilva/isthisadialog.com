@@ -7,19 +7,19 @@ export class TooltipDemo extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
-      <header style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.3rem">
-        <strong>Tooltip energy</strong>
-        <span class="tag">Hover drama</span>
+      <header style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap">
+        <strong style="font-size:1.1rem">Tooltip Demo</strong>
+        <span class="tag">Hover or focus with Tab</span>
       </header>
-      <div class="surface" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1rem;">
-        <button class="btn" id="save" aria-describedby="tip">💾 Save</button>
+      <div class="surface" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;">
+        <button class="btn" id="save" aria-describedby="tip" style="font-size:1rem;padding:0.75rem 1.5rem">💾 Save Document</button>
         <div id="tip" role="tooltip" class="tooltip-bubble" hidden>
-          Totally not saving until you click, but thanks for hovering.
+          Saves to your current project (Ctrl+S)
           <span class="tooltip-arrow" aria-hidden="true"></span>
         </div>
-        <p class="muted" style="font-size:.8rem;text-align:center;max-width:22ch">Try hover vs focus with Tab. Bonus: pin it from controls.</p>
+        <p class="muted" style="font-size:.85rem;text-align:center;margin:0">Hover or Tab over the button to see the tooltip. Can pin it using controls below.</p>
       </div>
-      <p class="muted" style="margin-top:.4rem">PM: "Put the entire onboarding in the tooltip?" — UX: <em>internal screaming</em></p>
+      <p class="muted" style="margin-top:1rem;font-size:.85rem"><strong>Pattern:</strong> Use tooltips for keyboard shortcuts, hints, or brief explanations. Never put critical info only in a tooltip.</p>
     `;
 
     const btn = this.querySelector("#save");

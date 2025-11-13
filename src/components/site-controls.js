@@ -5,13 +5,13 @@ export class SiteControls extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="controls">
-        <span class="muted" style="font-size:.8rem">Chaos controls:</span>
+        <span class="muted" style="font-size:.9rem;font-weight:600">Interactive Controls:</span>
         <label class="switch">
           <input id="pin-tooltip" type="checkbox" />
-          <span>Pin tooltip forever (devs hate this one trick)</span>
+          <span style="user-select:none">📌 Pin Tooltip</span>
         </label>
-        <button class="btn" id="toggle-popover" type="button">Close the over‑engineered popover</button>
-        <button class="btn btn-rose" id="open-dialog" type="button">Summon dramatic destructive dialog</button>
+        <button class="btn" id="toggle-popover" type="button" style="gap:0.5rem">Toggle Popover</button>
+        <button class="btn btn-rose" id="open-dialog" type="button" style="gap:0.5rem">Open Dialog</button>
       </div>
     `;
     this.querySelector("#pin-tooltip")?.addEventListener("change", (e) => {

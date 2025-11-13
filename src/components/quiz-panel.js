@@ -4,23 +4,23 @@
 export class QuizPanel extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-      <header style="display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem"><span aria-hidden="true">🧪</span><strong>Guess the pattern</strong></header>
-      <p class="muted" style="font-size:.85rem;margin:.25rem 0 .75rem">Click an option and we'll roast your pattern recognition.</p>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem">
+      <header style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem"><span aria-hidden="true" style="font-size:1.3rem">🧪</span><strong style="font-size:1.1rem">Pattern Recognition Quiz</strong></header>
+      <p class="muted" style="font-size:.9rem;margin:0 0 1rem">Test your understanding. Which pattern fits each scenario?</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
         ${this.btn(
           "tooltip",
-          "Opens on hover, follows the cursor, contains a full signup form."
+          "Appears on hover showing keyboard shortcut (Ctrl+S)"
         )}
         ${this.btn(
           "popover",
-          "Opens on click, anchored to a button, has three filters and an Apply button."
+          "Click to open a panel with filter options and buttons"
         )}
         ${this.btn(
           "dialog",
-          "Blocks scroll, greys out the page, refuses to let you leave without answering."
+          "Blocks page, greys out background, asks for critical confirmation"
         )}
       </div>
-      <div id="out" class="panel" style="margin-top:.6rem;font-size:.9rem"></div>
+      <div id="out" class="panel" style="margin-top:1.5rem;font-size:.95rem;min-height:3rem;display:flex;align-items:center"></div>
     `;
 
     this.out = this.querySelector("#out");
@@ -33,16 +33,17 @@ export class QuizPanel extends HTMLElement {
   }
 
   btn(key, text) {
-    return `<button type="button" class="btn" data-key="${key}" style="text-align:left;white-space:normal">${text}<div class="muted" style="font-size:.75rem;margin-top:.25rem">You picked: ${
-      key[0].toUpperCase() + key.slice(1)
-    }</div></button>`;
+    return `<button type="button" class="btn" data-key="${key}" style="text-align:left;white-space:normal;padding:1rem">
+      <div style="font-weight:700;margin-bottom:0.5rem">${key[0].toUpperCase() + key.slice(1)}</div>
+      <div class="muted" style="font-size:.85rem">${text}</div>
+    </button>`;
   }
 
   render(key) {
     const map = {
-      tooltip: `<strong style="color:var(--rose)">Tooltip‑possessed‑by‑dialog.</strong> If it has a form and steals focus, it's not a tooltip — it's a cry for help.`,
-      popover: `<strong style="color:var(--accent)">Yeah, that's a popover.</strong> Little app, big vibes, still lets you use the page.`,
-      dialog: `<strong style="color:var(--accent)">Correct, brave soul.</strong> That's a dialog. Please give it a good accessible name and an ESC key exit.`,
+      tooltip: `<strong style="color:var(--sky-light)">✓ Tooltip!</strong> Perfect for displaying keyboard shortcuts and brief hints without interrupting the user.`,
+      popover: `<strong style="color:var(--accent)">✓ Popover!</strong> Great for filters, quick actions, and settings that don't require blocking the page.`,
+      dialog: `<strong style="color:var(--rose-light)">✓ Dialog!</strong> Correct choice for critical confirmations. Always respect the user's attention—don't overuse.`,
     };
     this.out.innerHTML = map[key] || "";
   }
